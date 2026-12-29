@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ScamSpar: practise hanging up on a scammer</title>
+<meta name="description" content="Ring an AI scammer, push back, and get calm coaching afterwards.">
+<link rel="icon" href="/web/icon.svg" type="image/svg+xml">
+<link rel="preload" href="/web/atkinson-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/web/style.css">
+</head>
+<body>
+<a class="skip" href="#call">Skip to the practice call</a>
+
+<header class="top">
+  <a class="brand" href="/"><img src="/web/icon.svg" alt="" width="36" height="36">ScamSpar</a>
+  <a href="https://github.com/Freddy28TM/scamspar">Source code</a>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="pitch">
+      <h1>Practise hanging up on a scammer.</h1>
+      <p class="lead">An AI plays the scammer on a live call. Push back, interrupt, or fall for it. Then a coach tells you
+        which tricks it used and what to say next time.</p>
+      <p id="phone-line" class="phone" hidden>Ring from any phone<br><a id="phone"></a></p>
+      <p class="rule"><strong>You are Alex Morgan.</strong> Make everything up. Never say your real name, numbers or
+        passwords.</p>
+    </div>
+
+    <section id="call" class="handset" aria-label="Practice call">
+      <form id="setup">
+        <fieldset>
+          <legend>Who should ring you?</legend>
+          <div id="choices" class="choices"></div>
+        </fieldset>
+        <button id="start" class="answer" type="submit">Start the practice call</button>
+        <p id="hint" class="hint">Uses your microphone. Headphones help.</p>
+      </form>
+
+      <div id="live" hidden>
+        <p class="status"><span id="who" role="status">Connecting</span><span id="clock">0:00</span></p>
+        <ol id="captions" class="captions" aria-label="Live captions" tabindex="0"></ol>
+        <button id="hangup" class="decline" type="button" disabled>Hang up on the scammer</button>
+        <div class="minor">
+          <button id="stop" type="button" disabled>Stop the scene</button>
+          <button id="leave" type="button">Leave the call</button>
+        </div>
+      </div>
+      <p id="problem" class="problem" role="alert" hidden></p>
+    </section>
+  </section>
+
+  <section id="report" class="report" aria-live="polite" hidden>
+    <p id="r-scene" class="r-scene"></p>
+    <h2 id="r-title"></h2>
+    <p id="r-summary"></p>
+    <div class="table-wrap"><table id="r-table">
+      <thead><tr><th scope="col">The pressure</th><th scope="col">What you said</th><th scope="col">What you did</th></tr></thead>
+      <tbody id="r-moves"></tbody>
+    </table></div>
+    <dl class="lesson">
+      <div><dt>The giveaway</dt><dd id="r-giveaway"></dd></div>
+      <div><dt>In real life</dt><dd id="r-step"></dd></div>
+    </dl>
+  </section>
+
+  <aside class="real">
+    <h2>Is this happening to you right now?</h2>
+    <p>Stop talking to them and send nothing more. Ring your bank on the number printed on your card, then tell someone you
+      trust. It happens to a lot of people, and it isn't your fault.</p>
+  </aside>
+
+  <section>
+    <h2>Twelve scams, and what gives each one away</h2>
+    <dl id="scams" class="scams"></dl>
+  </section>
+
+  <section class="how">
+    <h2>What happens on the call</h2>
+    <ol>
+      <li><strong>The scammer rings.</strong> Each has their own voice and a plan. When one trick fails, they try another.</li>
+      <li><strong>You practise saying no.</strong> Cut in whenever you like. The scammer stops, and remembers only what you let
+        them say.</li>
+      <li><strong>The coach steps in.</strong> You hear which tricks were used, the moment that mattered, and one sentence to
+        keep.</li>
+      <li><strong>Ask for a rematch.</strong> Say "again". The scammer remembers how you beat them and comes back trying harder.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Your privacy</h2>
+    <p>ScamSpar keeps the conversation in memory during the call and then forgets it. It doesn't record the audio. Long numbers
+      are masked before the AI sees them. Twilio carries the call and Anthropic's Claude writes the replies, each under their
+      own terms. All the companies and people in the scenes are made up.</p>
+  </section>
+</main>
+
+<footer>ScamSpar is practice. It can't promise that you'll never be caught out.</footer>
+<script src="/web/app.js" type="module"></script>
+</body>
+</html>
