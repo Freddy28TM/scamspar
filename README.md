@@ -81,6 +81,12 @@ python3 -m venv .venv
 For real replies, copy `.env.example` to `.env`, add an Anthropic API key, and run `.venv/bin/python simulate.py`.
 Then check the observer with `.venv/bin/python evals/observer.py`.
 
+### Test on your own computer
+
+`.venv/bin/python scripts/dev_tunnel.py` gives this copy a temporary public address through a free Cloudflare quick
+tunnel. It needs `cloudflared`, but no Cloudflare account. Add `--number +15551234567` once your keys are in `.env`, and
+that Twilio number will ring your computer. Use a real host for anything others depend on.
+
 ### Connect a phone number
 
 You need an upgraded Twilio account, because trial accounts can't use Conversation Relay.
