@@ -17,4 +17,13 @@ jobs:
           cache-dependency-path: requirements*.txt
       - run: pip install -r requirements-dev.txt
       - run: python -m pytest
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
       - run: docker build -t scamspar .
+      - name: The image starts and serves the page
+        run: |
+          docker run -d -p 8080:8080 -e ALLOW_UNSIGNED=true -e ANTHROPIC_API_KEY=unused scamspar
+          curl --retry 20 --retry-delay 1 --retry-all-errors -fsS localhost:8080/health
+          curl -fsS localhost:8080/ | grep -q "Practise hanging up"
